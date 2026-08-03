@@ -182,12 +182,10 @@ export const useUpsertCategory = () => {
         if (error) throw error;
       } else {
         if (!rest.name) throw new Error("Name is required");
-        const { error } = await supabase
-          .from("expense_categories")
-          .insert({
-            name: rest.name,
-            ...(rest.active !== undefined ? { active: rest.active } : {}),
-          });
+        const { error } = await supabase.from("expense_categories").insert({
+          name: rest.name,
+          ...(rest.active !== undefined ? { active: rest.active } : {}),
+        });
         if (error) throw error;
       }
     },
@@ -280,6 +278,8 @@ export const useDashboard = () =>
     queryFn: async () => {
       const today = todayISO();
       const mStart = monthStartISO();
+      console.log("Today:", today);
+      console.log("Month Start:", mStart);
       const [salesRes, expRes] = await Promise.all([
         supabase
           .from("sales")

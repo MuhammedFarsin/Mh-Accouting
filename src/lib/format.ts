@@ -14,10 +14,21 @@ export const inr2 = (n: number | null | undefined) =>
 
 export const fmtDate = (d: string | Date) => {
   const date = typeof d === "string" ? new Date(d) : d;
-  return date.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  return date.toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
 };
 
-export const todayISO = () => new Date().toISOString().slice(0, 10);
+const toLocalISO = (d: Date) => {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
+export const todayISO = () => toLocalISO(new Date());
 
 export const monthStartISO = (d = new Date()) =>
-  new Date(d.getFullYear(), d.getMonth(), 1).toISOString().slice(0, 10);
+  toLocalISO(new Date(d.getFullYear(), d.getMonth(), 1));
